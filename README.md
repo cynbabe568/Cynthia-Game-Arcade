@@ -9,4 +9,8 @@ Explore two free browser games Cynthia created with Muse and Codex. Switch betwe
 
 Open `index.html` directly in a browser, or serve this folder with any static server. For example, run `python3 -m http.server 8000` and visit http://localhost:8000/.
 
-No build or installation is required. The cover images and games load online.
+No build or installation is required. All artwork and fonts load locally. Opening either game requires internet access. Only the language preference is saved locally. The sky animation respects reduced motion settings.
+
+## Credits
+
+The cards use character and scene assets from the two games above. The deep-space illustration was generated for this page. Fredoka and DM Sans are bundled under the SIL Open Font License. See the license files in `assets`.
