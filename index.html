@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cynthia's Game Arcade</title>
+  <script>
+    function retryCover(image) {
+      image.onerror = () => { image.style.visibility = 'hidden'; };
+      const file = image.src.endsWith('cafe.webp')
+        ? 'Game-of-Meow-Cafe/main/public/cafe.webp'
+        : 'Neon-Rabbit/main/city.png';
+      image.src = 'https://raw.githubusercontent.com/cynbabe568/' + file;
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0 auto;
+      width: min(1040px, 92%);
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 25%, #272058, transparent 65%), #090e25;
+      color: #fffaff;
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='337' height='272' fill='%23c7beff'%3E%3Ccircle cx='30' cy='84' r='1'/%3E%3Ccircle cx='187' cy='21' r='1.4'/%3E%3Ccircle cx='289' cy='177' r='1'/%3E%3Ccircle cx='96' cy='235' r='.9'/%3E%3Cpath d='M231 103l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z'/%3E%3C/svg%3E");
+      opacity: .55;
+    }
+    header { text-align: center; padding: 26px 0 36px }
+    button {
+      position: absolute; right: 0; top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1d2042;
+      border: 1px solid #595780;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 30px;
+      font: 600 14px/1.5 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #373363 }
+    .logo { display: block; margin: 12px auto 0 }
+    header { position: relative }
+    h1 {
+      font-size: clamp(2rem, 5.2vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+      margin: 12px 0 16px;
+      font-weight: 900;
+      text-shadow: 0 4px #62439e;
+      text-wrap: balance;
+    }
+    p { margin: 0 }
+    header p {
+      color: #dad9f4;
+      max-width: 690px;
+      margin: auto;
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+      text-wrap: balance;
+    }
+    main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px }
+    a {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid var(--edge);
+      box-shadow: 0 8px 0 var(--shadow), 0 18px 45px #02031766;
+      transition: transform .2s;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      a:hover { transform: translateY(-5px) }
+    }
+    :focus-visible { outline: 3px solid #ffec88; outline-offset: 6px }
+    .cafe {
+      background: #fff3dc;
+      color: #512c25;
+      --edge: #ffd291;
+      --shadow: #ab6245;
+      --cover: linear-gradient(135deg, #ffdda7, #e88860);
+      --tag: #ffe0b6;
+      --accent: #a63b22;
+      --ink: white;
+    }
+    .rabbit {
+      background: #20183e;
+      color: #faf5ff;
+      --edge: #b58aff;
+      --shadow: #573799;
+      --cover: linear-gradient(135deg, #28246b, #982393);
+      --tag: #403067;
+      --accent: #6af3ed;
+      --ink: #111535;
+    }
+    .cover { position: relative; aspect-ratio: 16/9; background: var(--cover) }
+    img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover }
+    .details { flex: 1; display: flex; flex-direction: column; padding: clamp(20px, 2.3vw, 30px) }
+    h2 { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.2; margin: 0 0 12px; letter-spacing: -.035em }
+    .details p { opacity: .9; margin-bottom: 18px }
+    .tags {
+      align-self: flex-start;
+      background: var(--tag);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 650;
+      margin: auto 0 22px;
+    }
+    .play {
+      background: var(--accent);
+      color: var(--ink);
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .play::before { content: ""; border: 7px solid transparent; border-left: 11px solid; border-right: 0 }
+    footer { padding: 44px 0 32px; color: #bbb9d9; text-align: center; font-size: .9rem; text-wrap: balance }
+    @media (max-width: 740px) {
+      main { grid-template-columns: 1fr }
+      body { max-width: 510px }
+      header { padding: 44px 0 26px }
+      button { top: 12px; padding: 8px 12px }
+      h1 { font-size: clamp(2rem, 9vw, 2.8rem) }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button type="button" lang="zh-CN">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/>
+      </svg>
+      <span data-zh="English">中文</span>
+    </button>
+    <svg class="logo" width="144" height="58" viewBox="0 0 72 29" aria-hidden="true">
+      <path fill="#ffdd79" d="M9 3h2v4h4v2h-4v4H9V9H5V7h4zm52 13h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+      <path fill="#9983ff" d="M22 6h28v4h3v6h2v10h-9v-3h-4v-3H30v3h-4v3h-9V16h2v-6h3z"/>
+      <path fill="#ffc2e7" d="M22 3h28v4h3v6h2v10h-9v-3h-4v-3H30v3h-4v3h-9V13h2V7h3z"/>
+      <path fill="#311d55" d="M25 7h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+      <path fill="#c82c7c" d="M41 11h4v4h-4zm5-4h4v4h-4z"/>
+    </svg>
+    <h1 data-zh="Cynthia 的游戏大厅">Cynthia's Game Arcade</h1>
+    <p data-zh="你好，我是 Cynthia。这些是我和 Muse、Codex 一起做的免费网页小游戏。不用下载、不用注册，点开就能玩。希望你喜欢！">Hello, I'm Cynthia. These are the free web games I created with Muse and Codex. No downloads, no sign-ups — just pick one and play. Hope you enjoy them!</p>
+  </header>
+  <main>
+    <a class="cafe" href="https://cynbabe568.github.io/Game-of-Meow-Cafe/">
+      <div class="cover"><img src="https://cynbabe568.github.io/Game-of-Meow-Cafe/cafe.webp" alt="" onerror="retryCover(this)"></div>
+      <div class="details">
+        <h2 data-zh="喵呜咖啡馆">Game of Meow Cafe</h2>
+        <p data-zh="一家由猫咪经营的治愈小咖啡馆。接待客人、完成订单、收养更多猫咪，把小店装扮成你喜欢的样子。">A cozy little café run by cats. Welcome your guests, take their orders, adopt more cats and decorate your shop your way.</p>
+        <span class="tags" data-zh="治愈 · 经营 · 猫咪">Cozy · Management · Cats</span>
+        <span class="play" data-zh="开始玩">Play now</span>
+      </div>
+    </a>
+    <a class="rabbit" href="https://cynbabe568.github.io/Neon-Rabbit/">
+      <div class="cover"><img src="https://cynbabe568.github.io/Neon-Rabbit/city.png" alt="" onerror="retryCover(this)"></div>
+      <div class="details">
+        <h2 data-zh="霓虹兔">Neon Rabbit</h2>
+        <p data-zh="带着机械小兔穿越 11 座霓虹屋顶。踩扁怪物，收集水晶和宝箱——记住，你只有一颗心。">Dash across 11 neon rooftops with a mechanical rabbit. Stomp the bots, collect every crystal and chest — but remember, you only have one heart.</p>
+        <span class="tags" data-zh="横版跳跃 · 一颗心 · 霓虹车城">Platformer · One Heart · Neon City</span>
+        <span class="play" data-zh="开始玩">Play now</span>
+      </div>
+    </a>
+  </main>
+  <footer data-zh="Cynthia 与 Muse、Codex 一起制作 · 更多游戏敬请期待">Made by Cynthia, with Muse &amp; Codex · More games coming soon</footer>
+  <script>
+    const toggle = document.querySelector('button');
+    const labels = document.querySelectorAll('[data-zh]');
+    labels.forEach(label => label.dataset.en = label.textContent);
+
+    function setLanguage(language) {
+      document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+      toggle.lang = language === 'zh' ? 'en' : 'zh-CN';
+      labels.forEach(label => label.textContent = label.dataset[language]);
+      document.title = document.querySelector('h1').textContent;
+    }
+
+    try {
+      if (localStorage.getItem('arcade-language') === 'zh') setLanguage('zh');
+    } catch { /* Storage may be unavailable for local files. */ }
+
+    toggle.addEventListener('click', () => {
+      const language = document.documentElement.lang === 'en' ? 'zh' : 'en';
+      setLanguage(language);
+      try {
+        localStorage.setItem('arcade-language', language);
+      } catch { /* Switching still works for this visit. */ }
+    });
+  </script>
+</body>
+</html>
