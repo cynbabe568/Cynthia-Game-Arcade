@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="pearl" x1="0" y1="1" x2="0.15" y2="0">
+  <stop stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".74"/>
+ </linearGradient>
+ <linearGradient id="silk" x2=".3" y2="1">
+  <stop stop-color="#ffbd92" stop-opacity=".46"/><stop offset=".4" stop-color="#ffdfef" stop-opacity=".2"/><stop offset="1" stop-color="#c9b0ff" stop-opacity=".63"/>
+ </linearGradient>
+ <path id="star" d="M0 -14 Q1 0 10 0 Q1 0 0 14 Q-1 0-10 0 Q-1 0 0 -14" fill="white"/>
+</defs>
+<path fill="url(#silk)" d="M-20 255 Q410 859 1460 52V990H-20Z"/>
+<g stroke="#fff" stroke-opacity=".7" fill="url(#pearl)">
+<path d="M-20 246 C360 634 830 1200 1480 340V980H-20Z"/>
+<path d="M-20 620 Q587 1240 1460 386V980H-20Z"/>
+<path d="M-20 728 Q388 425 1460 855V980H-20Z"/>
+</g>
+<g fill="none" stroke="white" stroke-opacity=".68">
+<path d="M-20 224 C360 605 830 1180 1480 312"/>
+<path d="M-20 798 Q460 451 1460 862"/>
+</g>
+<use href="#star" x="105" y="450"/><use href="#star" x="1220" y="142"/>
+<use href="#star" x="1334" y="679"/><use href="#star" x="198" y="175"/>
+</svg>

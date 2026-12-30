@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270">
+<defs>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#ffdcac"/><stop offset="1" stop-color="#fffde4"/></linearGradient>
+<pattern id="awning" width="100" height="60" patternUnits="userSpaceOnUse">
+<path fill="#d58962" d="M0 0h100v29q-25 28-50 0Q25 57 0 29Z"/>
+<path fill="#fff4d4" d="M0 0h50v23Q25 51 0 23Z"/><path fill="#fa9b80" d="M50 0h50v23Q75 51 50 23Z"/>
+</pattern>
+<g id="plant">
+<path stroke="#678456" stroke-width="4" fill="none" d="M0 0q-3-47 20-100M0 0q-5-38-40-80M0 0q4-34 45-56"/>
+<g fill="#86ac65"><ellipse cy="-69" rx="16" ry="34" transform="rotate(-32)"/><ellipse cy="-91" rx="13" ry="29" transform="rotate(12)"/><ellipse cy="-59" rx="16" ry="31" transform="rotate(45)"/></g>
+<ellipse cy="-37" rx="15" ry="37" fill="#b2c873"/><path fill="#d87f55" d="M-32-8h64l-9 57h-46Z"/><rect x="-36" y="-12" width="72" height="14" rx="4" fill="#f59769"/>
+</g>
+</defs>
+<rect width="600" height="270" fill="#f6c58f"/>
+<rect x="75" y="18" width="450" height="190" fill="url(#glass)" stroke="#c07952" stroke-width="12"/>
+<path stroke="#fffcdf" stroke-width="32" opacity=".55" d="M210 0 80 185M380 0 245 190M510 0 380 185"/>
+<path stroke="#e19b68" stroke-width="9" d="M222 0v200M378 0v200M75 102h450"/>
+<rect y="184" width="600" height="86" fill="#ffdaa4"/>
+<path stroke="#ecac78" stroke-width="4" d="M0 188h600M0 221h600M0 255h600"/>
+<use href="#plant" transform="translate(34 165)"/><use href="#plant" transform="translate(561 169) scale(-1 1)"/>
+<path fill="url(#awning)" d="M0 0h600v50H0z"/>
+</svg>
