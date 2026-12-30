@@ -1,5 +1,7 @@
 # Cynthia's Game Arcade
 
+▶️ **Visit the arcade:** https://cynthia-arcade.pages.dev
+
 Explore two free browser games Cynthia created with Muse and Codex. Switch between English and Chinese, then pick a game to play.
 
 - [Game of Meow Cafe](https://cynbabe568.github.io/Game-of-Meow-Cafe/) — Run a cozy café with a team of cats.
